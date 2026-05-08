@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 220px; height: 220px;
+      background: transparent;
+      overflow: hidden;
+      border-radius: 24px;
+    }
+    .wrap {
+      width: 220px; height: 220px;
+      background: rgb(10, 5, 25);
+      border-radius: 24px;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .glow {
+      position: absolute;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(139,92,246,0.22) 0%, transparent 70%);
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .glow2 {
+      position: absolute;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      bottom: -20px; right: -10px;
+      pointer-events: none;
+    }
+    img {
+      width: 72px; height: 72px;
+      border-radius: 18px;
+      box-shadow: 0 0 40px rgba(139,92,246,0.5), 0 0 15px rgba(6,182,212,0.2);
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="glow"></div>
+    <div class="glow2"></div>
+    <img src="assets/icon.png" alt="LOVIX">
+  </div>
+</body>
+</html>
