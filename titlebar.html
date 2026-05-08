@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      height: 38px;
+      background: transparent;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .titlebar {
+      width: 100%;
+      height: 38px;
+      background: rgba(15, 10, 30, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      -webkit-app-region: drag;
+      position: relative;
+    }
+    .controls {
+      display: flex;
+      gap: 6px;
+      padding: 0 14px;
+      -webkit-app-region: no-drag;
+      flex-shrink: 0;
+    }
+    .btn {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+    .btn:hover { filter: brightness(1.3); }
+    .btn-close  { background: #ff5f57; }
+    .btn-min    { background: #febc2e; }
+    .btn-max    { background: #28c840; }
+    .brand {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 4px 14px;
+      -webkit-app-region: drag;
+    }
+    .logo {
+      width: 18px; height: 18px;
+      border-radius: 5px;
+    }
+    .name {
+      color: rgba(255,255,255,0.85);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .win-controls {
+      margin-left: auto;
+      display: none;
+      -webkit-app-region: no-drag;
+      padding: 0 4px;
+    }
+    .win-btn {
+      width: 46px; height: 38px;
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.6);
+      font-size: 11px;
+      cursor: pointer;
+      transition: background 0.1s, color 0.1s;
+    }
+    .win-btn:hover { background: rgba(255,255,255,0.08); color: white; }
+    .win-btn.close:hover { background: #e81123; color: white; }
+  </style>
+</head>
+<body>
+  <div class="titlebar">
+    <div class="controls" id="mac-controls">
+      <button class="btn btn-close"  onclick="ipc('window-close')"></button>
+      <button class="btn btn-min"    onclick="ipc('window-minimize')"></button>
+      <button class="btn btn-max"    onclick="ipc('window-maximize')"></button>
+    </div>
+    <div class="brand">
+      <img class="logo" src="assets/icon.png" alt="">
+      <span class="name">LOVIX</span>
+    </div>
+    <div class="win-controls" id="win-controls">
+      <button class="win-btn" onclick="ipc('window-minimize')">─</button>
+      <button class="win-btn" onclick="ipc('window-maximize')">□</button>
+      <button class="win-btn close" onclick="ipc('window-close')">✕</button>
+    </div>
+  </div>
+  <script>
+    function ipc(channel) {
+      if (window.__lovixDesktop) window.__lovixDesktop.ipc(channel);
+    }
+    if (window.__lovixDesktop && window.__lovixDesktop.platform !== 'darwin') {
+      document.getElementById('mac-controls').style.display = 'none';
+      document.getElementById('win-controls').style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
