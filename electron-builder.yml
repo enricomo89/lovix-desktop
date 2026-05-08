@@ -1,0 +1,40 @@
+appId: app.lovix.desktop
+productName: LOVIX
+copyright: Copyright © 2026 LOVIX
+
+directories:
+  output: dist
+
+files:
+  - main.js
+  - preload.js
+  - titlebar.html
+  - splash.html
+  - assets/**
+  - node_modules/**
+  - package.json
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: assets/icon.ico
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: LOVIX
+
+mac:
+  target:
+    - target: dmg
+      arch: [universal]
+  icon: assets/icon.icns
+  category: public.app-category.graphics-design
+  hardenedRuntime: true
+  gatekeeperAssess: false
+
+dmg:
+  title: LOVIX
