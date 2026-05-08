@@ -10,7 +10,14 @@
     "build:all": "electron-builder --win --mac"
   },
   "build": {
-    "electronVersion": "32.0.0"
+    "electronVersion": "32.0.0",
+    "productName": "LOVIX",
+    "win": {
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "icon": "assets/icon.icns"
+    }
   },
   "devDependencies": {
     "electron": "^32.0.0",
